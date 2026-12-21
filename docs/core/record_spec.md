@@ -6,19 +6,19 @@
 
 本ドキュメントは、計算の入出力となる **Webinar レコード** と、その **status** を定義します。
 
-## 責務
+## 責務 `{@record_spec:s-h001}`
 
 * レコードフィールドの意味を定義すること。
 * `not_created` / `synced` / `dirty` / `error` の意味を定義すること。
 
-## 非責務
+## 非責務 `{@record_spec:s-h002}`
 
 * 検証条件の列挙本体 ([validation_spec.md](./validation_spec.md))
 * Zoom パス文字列の組立 ([request_spec.md](./request_spec.md))
 * イベントメタのキー名、およびメタ ↔ 本レコードの対応表 (いずれも [S2J Webinar](https://github.com/stein2nd/s2j-webinar) のプラグイン仕様。本ライブラリは `WebinarRecord` のキーだけを正とする)
 * `dirty` / `synced` の判定と、前回送ったスナップショットの保持 (呼び出し側)
 
-## レコードの形
+## レコードの形 `{@record_spec:s-h003}`
 
 `start_url` は、レコードに持ちません (保存しない)。
 
@@ -39,7 +39,7 @@ status                not_created | synced | dirty | error
 last_error            空、または直近の失敗文。トークンは入れない
 ```
 
-## status
+## status `{@record_spec:s-status}`
 
 **判定とスナップショット保持は、常に呼び出し側**です。本ライブラリは受け取った `status` とレコード内容だけを使い、`dirty` / `synced` を推測・再計算しません。操作計画は渡された値を正とします ([operation_spec.md](./operation_spec.md))。
 
@@ -52,7 +52,7 @@ last_error            空、または直近の失敗文。トークンは入れ�
 
 **登壇者だけ・アンケートだけの変更は、`synced` のままでよいです。** 操作計画の synced 分岐が Panelist 差分と `attach_survey` を扱います ([operation_spec.md](./operation_spec.md))。
 
-## 正規化方針
+## 正規化方針 `{@record_spec:s-h005}`
 
 * `provider` 欠落時は `zoom` でよい (初版)。未知の provider は検証で `provider_unsupported` ([validation_spec.md](./validation_spec.md))。例外にしない。レジストリの正本は [provider_spec.md](./provider_spec.md)。空実装は置かない。
 * `topic` 欠落 → `""` (検証で `topic_empty`)
@@ -71,7 +71,7 @@ last_error            空、または直近の失敗文。トークンは入れ�
 * **`webinar_id` が非空で `status` が欠落 → `dirty`** (再送安全側。呼び出し側が明示した synced 等は維持)
 * 未知のキーは無視してよい (前方互換)
 
-## 関連
+## 関連 `{@record_spec:s-h006}`
 
 * 検証: [validation_spec.md](./validation_spec.md)
 * 契約: [../contracts/data_contract_spec.md](../contracts/data_contract_spec.md)

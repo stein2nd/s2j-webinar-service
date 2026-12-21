@@ -1,18 +1,18 @@
 # S2J Webinar Service - 使用方法
 
-## 設計意図 (ゴール)
+## 設計意図 (ゴール) `{@usage_spec:s-h001}`
 
 内部実装を意識せず、プラグインが検証・操作計画・リクエスト材料・応答マッピングを呼べるようにします。HTTP とトークン保存のタイミングの正本は [S2J Webinar](https://github.com/stein2nd/s2j-webinar) の仕様です。
 
 Survey 添付も同じパイプラインです (`plan` → `attach_survey` → `build_webinar_request`)。survey 未完了を create の条件にせず、ready 文書がそろった時点で同じ入口から付けます。
 
-## 非対象
+## 非対象 `{@usage_spec:s-h002}`
 
 * プラグインのパネル HTML
 * OAuth トークンの永続化手順
 * GatherPress / WordPress のメタキー名と、メタ ↔ WebinarRecord の対応 (プラグイン仕様)
 
-## インストール
+## インストール `{@usage_spec:s-h003}`
 
 Packagist のパッケージ名だけを require します。`repositories` に `VCS` / `path` は書きません。
 
@@ -20,7 +20,7 @@ Packagist のパッケージ名だけを require します。`repositories` に 
 composer require s2j/webinar-service
 ```
 
-## 新規登録の骨格
+## 新規登録の骨格 `{@usage_spec:s-h004}`
 
 ```php
 use function S2J\WebinarService\validate_webinar_record;
@@ -62,7 +62,7 @@ foreach ( $ops as $step ) {
 // プラグインが $validated['record'] をメタに保存
 ```
 
-## 後からアンケートだけ付ける
+## 後からアンケートだけ付ける `{@usage_spec:s-h005}`
 
 ウェビナーがすでにあり (`synced`)、設問が後から `ready` になった場合:
 
@@ -75,7 +75,7 @@ $ops = plan_webinar_operations( $record, [
 // build は $step だけで足りる (plan 時 context を持ち回さない)
 ```
 
-## 「Zoom で開く」
+## 「Zoom で開く」`{@usage_spec:s-zoom}`
 
 ```php
 $ops = plan_webinar_operations( $record, [ 'intend_get' => true ] );
@@ -86,7 +86,7 @@ $mapped = map_webinar_response( 'get', $status, $body, $record );
 // $mapped['start_url'] をその場で開く。保存しない。status は変えない
 ```
 
-## 処理フロー
+## 処理フロー `{@usage_spec:s-h007}`
 
 ```mermaid
 flowchart TD
@@ -101,7 +101,7 @@ flowchart TD
   G -->|"いいえ・列終了"| H
 ```
 
-## 関連
+## 関連 `{@usage_spec:s-h008}`
 
 * PHP API: [php_api_spec.md](./php_api_spec.md)
 * プラグイン仕様: [S2J Webinar specs](https://github.com/stein2nd/s2j-webinar/blob/main/docs/specs.md)

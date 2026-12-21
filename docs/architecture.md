@@ -4,18 +4,18 @@
 
 # S2J Webinar Service - アーキテクチャー
 
-## 設計意図 (ゴール)
+## 設計意図 (ゴール) `{@architecture:s-h001}`
 
 Webinar の検証・操作計画・リクエスト材料・マッピングを、WordPress と HTTP 実行から切り離し、PHPUnit だけで回帰できるようにします。
 
-## 設計方針
+## 設計方針 `{@architecture:s-h002}`
 
 * FOP + Clean Coding を基本とする。Clean Architecture の定型分割は採用しない。
 * コアは、純粋関数と不変レコードに閉じる。
 * HTTP の実行、トークン保存、画面はライブラリの外である。
 * プロバイダは記述子レジストリで差し替える ([provider_spec.md](./core/provider_spec.md))。初版は `zoom` のみ。使わない接続先の空実装は置かない。
 
-## レイヤー構成
+## レイヤー構成 `{@architecture:s-h003}`
 
 | 層 | 責務 | 非責務 |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ flowchart TD
   P -->|"survey マッピング"| I
 ```
 
-## フォルダー構成 (想定)
+## フォルダー構成 (想定) `{@architecture:s-h004}`
 
 **公開面は、名前空間の関数だけ** です。正本は [php_api_spec.md](./interfaces/php_api_spec.md) です。`Core\*.php` は内部実装であり、呼び出し側は直接使いません。
 
@@ -73,7 +73,7 @@ s2j-webinar-service/
     └── bootstrap.php
 ```
 
-## 技術スタック
+## 技術スタック `{@architecture:s-h005}`
 
 | 項目 | 方針 |
 | --- | --- |
@@ -84,7 +84,7 @@ s2j-webinar-service/
 | ドキュメント lint | `@s2j/docs-linter` / `npm run lint:docs` |
 | 配布 | Packagist (`s2j/webinar-service`) |
 
-## プラグインとの境界
+## プラグインとの境界 `{@architecture:s-h006}`
 
 | 置き場 | 中身 |
 | --- | --- |
@@ -93,7 +93,7 @@ s2j-webinar-service/
 | GatherPress | イベント UI |
 | Survey Service | 設問の検査・助言 |
 
-## 関連
+## 関連 `{@architecture:s-h007}`
 
 * 原則: [principles.md](./principles.md)
 * プロバイダ・レジストリ: [core/provider_spec.md](./core/provider_spec.md)

@@ -6,7 +6,7 @@
 
 マッピング規則の正本は [../core/tracking_import_spec.md](../core/tracking_import_spec.md) です。Webinar レコード DTO は [data_contract_spec.md](./data_contract_spec.md) です。
 
-## TrackingSourceItem (正規化行)
+## TrackingSourceItem (正規化行) `{@tracking_import_contract:s-trackingsourceitem}`
 
 | フィールド | 型 | 必須 | 説明 |
 | --- | --- | --- | --- |
@@ -14,7 +14,7 @@
 | `registration_url` | string | はい | 登録用 URL。QR 埋め込み文字列 |
 | `external_id` | string | いいえ | 接続先側 ID (Zoom `id`) |
 
-## build 結果
+## build 結果 `{@tracking_import_contract:s-build}`
 
 [RequestMaterial](../core/request_spec.md) と同型:
 
@@ -26,7 +26,7 @@
 
 公開封筒: `{ material?, deficiencies: list<string> }`
 
-## map 結果
+## map 結果 `{@tracking_import_contract:s-map}`
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
@@ -35,7 +35,7 @@
 
 WebinarRecord は **更新しない**。
 
-## 改訂履歴
+## 改訂履歴 `{@tracking_import_contract:s-h004}`
 
 | 日付 | 内容 |
 | --- | --- |

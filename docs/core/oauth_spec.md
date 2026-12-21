@@ -6,21 +6,21 @@
 
 本ファイルは **Zoom (`zoom`) 記述子** の `oauth_materials` 正本です。公開の `build_oauth_*` はレジストリ経由の薄いファサードであり、ここに規則を再掲・分岐しません ([../interfaces/php_api_spec.md](../interfaces/php_api_spec.md)、[provider_spec.md](./provider_spec.md))。
 
-## 責務
+## 責務 `{@oauth_spec:s-h001}`
 
 * 認可 URL、認可コード交換、リフレッシュの **リクエスト材料** を組み立てること。
 
-## 非責務
+## 非責務 `{@oauth_spec:s-h002}`
 
 * リダイレクトの受信、トークンの保存、HTTP の実行 (プラグイン)
 * クライアント ID / シークレットの配布物への埋め込み
 
-## アプリ種別
+## アプリ種別 `{@oauth_spec:s-h003}`
 
 * ユーザー管理の OAuth である。公開マーケットには出さず、サーバー間認証にもしない。
 * スコープは本人用のグラニュラーだけである。末尾が `:admin` のものは要求しない。
 
-## スコープ (初版・ Zoom)
+## スコープ (初版・ Zoom) `{@oauth_spec:s-zoom}`
 
 | 操作 | スコープ |
 | --- | --- |
@@ -33,7 +33,7 @@
 | アンケート添付 | `webinar:update:survey` |
 | 接続ユーザーのメール | `user:read:user` |
 
-## 材料
+## 材料 `{@oauth_spec:s-h005}`
 
 呼び出し側がサイト設定から `client_id` / `client_secret` / `redirect_uri` を渡します。下記は、記述子 `oauth_materials` の kind ごとの戻りです。
 
@@ -49,7 +49,7 @@ Webinar REST の RequestMaterial は **API ホストなしの `path`** (`/users/
 
 **Basic 認証 (`client_id:client_secret`) は材料に入れない。** Webinar の `Authorization` と同様、プラグインが付ける。
 
-### token / refresh の RequestMaterial (初版)
+### token / refresh の RequestMaterial (初版) `{@oauth_spec:s-token-refresh-requestmaterial}`
 
 | kind | method | `path` | body |
 | --- | --- | --- | --- |
@@ -58,13 +58,13 @@ Webinar REST の RequestMaterial は **API ホストなしの `path`** (`/users/
 
 body はキー付き object で返す。プラグインが `application/x-www-form-urlencoded` にエンコードしてよい。
 
-### 認可 URL (初版)
+### 認可 URL (初版) `{@oauth_spec:s-url}`
 
 `build_oauth_authorize_url` (≒ `oauth_materials( 'authorize', … )`) は、上記表の本人用スコープを **スペース区切りでまとめて** `scope` に載せます。プラグインがサブセットだけ渡す拡張は後続です。
 
 公式: [OAuth](https://developers.zoom.us/docs/integrations/oauth/)
 
-## 関連
+## 関連 `{@oauth_spec:s-h008}`
 
 * プロバイダ・レジストリ: [provider_spec.md](./provider_spec.md)
 * 公開面: [../interfaces/php_api_spec.md](../interfaces/php_api_spec.md)

@@ -8,7 +8,7 @@
 
 最終更新: 2026-10-11
 
-## 仕様 (`docs/`)
+## 仕様 (`docs/`) `{@docs_mod_status:s-docs}`
 
 | 項目 | 状態 | パス |
 | --- | --- | --- |
@@ -17,7 +17,7 @@
 | PHP 公開面 | 仕様確定 | [interfaces/tracking_import_php_api.md](../docs/interfaces/tracking_import_php_api.md) |
 | `src/` 実装 | 未着手 | 上記 spec に従う |
 
-## エコシステム整合
+## エコシステム整合 `{@docs_mod_status:s-h002}`
 
 | リポジトリ | 参照 |
 | --- | --- |
@@ -25,7 +25,7 @@
 | Source QR | [persistence_spec.md](https://github.com/stein2nd/s2j-webinar-source-qr/blob/main/docs/persistence_spec.md) (マージ規則) |
 | Webinar v0.0.2 - status | [status.md](https://github.com/stein2nd/s2j-webinar/blob/main/docs/operational_material_index.md) |
 
-## 完了条件 (実装)
+## 完了条件 (実装) `{@docs_mod_status:s-h003}`
 
 * [specs.md](../docs/specs.md) / [provider_spec.md](../docs/core/provider_spec.md) / [php_api_spec.md](../docs/interfaces/php_api_spec.md) への索引反映済み。
 * PHPUnit: [tracking_import_spec.md](../docs/core/tracking_import_spec.md) のテスト観点を満たす。

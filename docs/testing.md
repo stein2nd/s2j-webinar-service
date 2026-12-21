@@ -4,11 +4,11 @@
 
 # S2J Webinar Service - テスト戦略
 
-## 設計意図 (ゴール)
+## 設計意図 (ゴール) `{@testing:s-h001}`
 
 WordPress も Zoom ライブも使わずに、検証・操作計画・差分・マッピングの分岐を固定します。
 
-## テストレベル
+## テストレベル `{@testing:s-h002}`
 
 | レベル | 内容 | 環境 |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ WordPress も Zoom ライブも使わずに、検証・操作計画・差分・�
 | 契約スナップショット (任意) | 代表的なリクエスト JSON | PHPUnit |
 | プラグイン結合 | OAuth、HTTP、メタ | プラグイン repo |
 
-## 必須カバレッジ (規則)
+## 必須カバレッジ (規則) `{@testing:s-h003}`
 
 * 不足コードは、各コードについて真になる入力を1件以上 (`duration_invalid` は0分、`provider_unsupported` は非 zoom)。`build_webinar_request` と `map_webinar_response` の未知 provider も同コード
 * `attach_survey` で `survey_document` 欠落の build 直呼びは `InvalidArgumentException`
@@ -35,15 +35,15 @@ WordPress も Zoom ライブも使わずに、検証・操作計画・差分・�
 * survey マッピング: 5種の type、`short`→`short_answer` 等。送らない type を載せない
 * OAuth 材料にシークレットを結果ログ用に複製しない
 
-## 外部依存
+## 外部依存 `{@testing:s-h004}`
 
 * Zoom 応答はフィクスチャ JSON で与える。ライブ呼び出しはしない。
 
-## カバレッジ生成物
+## カバレッジ生成物 `{@testing:s-h005}`
 
 * `/coverage/` (gitignore)。仕様や archive に生 HTML を貼らない。
 
-## 関連
+## 関連 `{@testing:s-h006}`
 
 * CI: [engineering/ci.md](./engineering/ci.md)
 * ガバナンス: [governance/documentation_governance.md](./governance/documentation_governance.md)

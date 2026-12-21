@@ -1,11 +1,11 @@
 # S2J Webinar Service - CI
 
-## 品質ゲート方針
+## 品質ゲート方針 `{@ci:s-h001}`
 
 * 品質ゲートは CI で自動実行し、失敗時は merge 不可とする。
 * 外部プロバイダ (Zoom) へのライブ呼び出しは CI に含めない。
 
-## CI マトリックス (初版想定)
+## CI マトリックス (初版想定) `{@ci:s-ci}`
 
 WordPress 統合ジョブは、本ライブラリ単体では持ちません。
 
@@ -21,7 +21,7 @@ Runner は **`ubuntu-24.04`** 固定 (`ubuntu-latest` の OS 移行アノテー�
 
 ローカルでは `npm run quality` が php-quality と同じ並びです。`composer install` は事前に実行してください。
 
-## 関連
+## 関連 `{@ci:s-h003}`
 
 * テスト: [../testing.md](../testing.md)
 * リリース: [build_and_release.md](./build_and_release.md)

@@ -12,7 +12,7 @@
 * Clean Coding: プロバイダ固有のパス・ボディ・応答の解釈は、その記述子のマッピングに閉じる。パイプラインからは共通の操作とリクエスト材料だけが見える。
 * Similarity Service の OpenAPI / codegen / Embedding Strategy 群は持たない。HTTP 実行はプラグインである。
 
-## レジストリ
+## レジストリ `{@provider_spec:s-h001}`
 
 ```text
 providers: Map<ProviderId, WebinarProvider>
@@ -23,7 +23,7 @@ lookupProvider(id: ProviderId): Result<WebinarProvider, provider_unsupported>
 * `ProviderId` は、レコードの `provider` (文字列)。欠落時の正規化は、`zoom` ([record_spec.md](./record_spec.md))。
 * 未知 ID は例外にせず、不足 `provider_unsupported` ([validation_spec.md](./validation_spec.md))。
 
-## 記述子のフィールド
+## 記述子のフィールド `{@provider_spec:s-h002}`
 
 操作計画、Panelist 差分、レコード検証の骨格は、プロバイダ共通です。差分があるマッピングだけを記述子に置きます。**survey は、独立 Adapter フィールドを置きません。** `build_request` の `attach_survey` 分岐でボディを組み、正本はそのプロバイダの [survey_map_spec.md](./survey_map_spec.md) (初版 Zoom)。
 
@@ -36,9 +36,9 @@ lookupProvider(id: ProviderId): Result<WebinarProvider, provider_unsupported>
 | `map_result` | Adapter | HTTP ステータスとボディ → レコード更新 ([result_spec.md](./result_spec.md)) |
 | `oauth_materials` | Adapter | 認可・トークン交換の材料 ([oauth_spec.md](./oauth_spec.md))。不要なら空 |
 
-## 組込みプロバイダ
+## 組込みプロバイダ `{@provider_spec:s-h003}`
 
-### Zoom (`zoom`)
+### Zoom (`zoom`) `{@provider_spec:s-zoom-zoom}`
 
 初版の唯一の実装です。
 
@@ -52,7 +52,7 @@ lookupProvider(id: ProviderId): Result<WebinarProvider, provider_unsupported>
 
 使わない接続先 (Teams / Meet 等) の空実装は、置きません。
 
-## Adapter 契約
+## Adapter 契約 `{@provider_spec:s-adapter}`
 
 実装は、クラス必須ではありません。関数モジュールでよいです。
 
@@ -72,21 +72,21 @@ oauth_materials('token'|'refresh', config, ...) -> RequestMaterial
 * プロバイダ固有のエラー文は `last_error` に載せてよい。トークンとシークレットは載せない。
 * Zoom のパス / body 正本は [request_spec.md](./request_spec.md)。OAuth スコープ正本は [oauth_spec.md](./oauth_spec.md)。記述子はそれらに委譲し、二重実装しない。
 
-## 追加手順 (コントリビュータ)
+## 追加手順 (コントリビュータ) `{@provider_spec:s-h006}`
 
 1. 記述子を1件足す (`id`、案内、`build_request` / `map_result`、必要なら `oauth_materials`。survey は `build_request` の `attach_survey` とマッピング仕様)。
 2. レジストリに登録する。
 3. その `id` 向けの PHPUnit (未知 ID は `provider_unsupported`、組込みは既存分岐を壊さない)。
 4. 仕様に組込み表を1行足す。プラグイン側は、実装済みが増えたら選択 UI を出す ([S2J Webinar specs](https://github.com/stein2nd/s2j-webinar/blob/main/docs/specs.md))。
 
-## 設定との関係
+## 設定との関係 `{@provider_spec:s-h007}`
 
 | 置き場 | 持つもの |
 | --- | --- |
 | 本ライブラリ | レジストリ、記述子、マッピング |
 | プラグイン | 選択 UI (実装済みが増えた場合)、OAuth クライアント、トークン、HTTP、メタの `provider` |
 
-## 関連
+## 関連 `{@provider_spec:s-h008}`
 
 * 原則: [principles.md](../principles.md) §6
 * レコードの `provider`: [record_spec.md](./record_spec.md)

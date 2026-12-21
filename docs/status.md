@@ -6,7 +6,7 @@
 
 最終更新: 2026-10-19
 
-## 仕様書 (参照元)
+## 仕様書 (参照元) `{@status:s-h001}`
 
 * [specs.md](./specs.md) — 索引
 * [service_spec.md](./service_spec.md) — 統合見取り図 (要約。規則の正本ではない)
@@ -14,7 +14,7 @@
 * [contracts/data_contract_spec.md](./contracts/data_contract_spec.md) — DTO (SoT)
 * [interfaces/php_api_spec.md](./interfaces/php_api_spec.md) — 公開面
 
-## 機能一覧
+## 機能一覧 `{@status:s-h002}`
 
 **完了条件列:** 100% 到達用チェックリスト (1行 = PHPUnit ケース1件、または CI ステップ1件)。`[x]` = 満たし済み、`[ ]` = 未。正本 spec は各§の見出しリンク。
 
@@ -35,14 +35,14 @@
 | Packagist 公開 | 実装済み | 100 | [§ Packagist](#status-packagist) (5/5) |
 | プラグインからの require | 実装中 | 75 | [§ プラグイン](#status-plugin) (3/4) |
 
-## 100% 完了条件チェックリスト
+## 100% 完了条件チェックリスト `{@status:s100}`
 
-### 仕様分割 {#status-spec-docs}
+### 仕様分割 {#status-spec-docs} `{@status:s-status-spec-docs}`
 
 * [x] CI: `docs-lint` が `docs/**` を lint ([ci.md](./engineering/ci.md))
 * [x] 正本が `docs/`、起草が `docs_mod/` ([governance/documentation_governance.md](./governance/documentation_governance.md))
 
-### Composer スケルトン {#status-Composer}
+### Composer スケルトン {#status-Composer} `{@status:s-composer-status-composer}`
 
 正本: [php_api_spec.md](./interfaces/php_api_spec.md)
 
@@ -61,7 +61,7 @@
 * [x] CI: `php-quality` — PHPCS 警告0 (`composer phpcs` = `phpcs -n`)
 * [x] CI: `composer validate-composer` + `composer verify-dist` ([build_and_release.md](./engineering/build_and_release.md))
 
-### レコード正規化 + 検証 {#status-record-validate}
+### レコード正規化 + 検証 {#status-record-validate} `{@status:s-status-record-validate}`
 
 正本: [record_spec.md](./core/record_spec.md) / [validation_spec.md](./core/validation_spec.md)
 
@@ -78,7 +78,7 @@
 * [x] Test: `ValidationDeficiencyTest::testMultiplePanelistDeficienciesFollowInputOrder`
 * [x] Test: `StartAtValidationTest::testStartAtBoundaryMatchesValidationSpec`
 
-### プロバイダ・レジストリ {#status-provider}
+### プロバイダ・レジストリ {#status-provider} `{@status:s-status-provider}`
 
 正本: [provider_spec.md](./core/provider_spec.md)
 
@@ -91,7 +91,7 @@
 * [x] Test: `BuildFacadeTest::testIdRequiredOpsThrowWhenWebinarIdEmpty`
 * [x] Test: `OAuthMaterialsTest` — token / refresh の config 欠落
 
-### 操作計画 {#status-plan}
+### 操作計画 {#status-plan} `{@status:s-status-plan}`
 
 正本: [operation_spec.md](./core/operation_spec.md)
 
@@ -108,7 +108,7 @@
 * [x] Test: `OperationPlanTest::testAttachSurveyStepIncludesSurveyDocument`
 * [x] Test: `OperationPlanTest::testIntendGetOnlyReturnsGetWhenSynced`
 
-### リクエスト材料 (CRUD + Panelist) {#status-request}
+### リクエスト材料 (CRUD + Panelist) {#status-request} `{@status:s-crud-panelist-status-request}`
 
 正本: [request_spec.md](./core/request_spec.md)
 
@@ -125,7 +125,7 @@
 * [x] Test: `RequestSpecTest::testRemovePanelistsUsesPerEmailDeletePath`
 * [x] Test: `RequestSpecTest::testCreateBodyMatchesRequestSpecSnapshot` — create JSON スナップショット
 
-### Panelist 差分 {#status-panelist}
+### Panelist 差分 {#status-panelist} `{@status:s-panelist-status-panelist}`
 
 正本: [panelist_spec.md](./core/panelist_spec.md)
 
@@ -136,7 +136,7 @@
 * [x] Test: `PanelistDiffTest::testAddPanelistsRequestBodyLowercasesEmail`
 * [x] Test: `PanelistDiffTest::testNameIsTrimmedInDiffAdd`
 
-### 結果マッピング {#status-result}
+### 結果マッピング {#status-result} `{@status:s-status-result}`
 
 正本: [result_spec.md](./core/result_spec.md)
 
@@ -152,7 +152,7 @@
 * [x] Test: `MapWebinarResponseTest::testGetSuccessDoesNotChangeStatusReturnsStartUrl`
 * [x] Test: `MapWebinarResponseTest::testCreateFailureKeepsWebinarIdEmpty` — `last_error`
 
-### OAuth 材料 {#status-OAuth}
+### OAuth 材料 {#status-OAuth} `{@status:s-oauth-status-oauth}`
 
 正本: [oauth_spec.md](./core/oauth_spec.md)
 
@@ -166,7 +166,7 @@
 * [x] Test: `OAuthMaterialsTest::testTokenExchangeMissingRedirectUriThrows` / `testRefreshMissingClientSecretThrows`
 * [x] Test: `OAuthMaterialsTest::testRefreshRequestBodyAndFullTokenUrl` — token URL
 
-### アンケートマッピング {#status-survey}
+### アンケートマッピング {#status-survey} `{@status:s-status-survey}`
 
 正本: [survey_map_spec.md](./core/survey_map_spec.md)
 
@@ -180,7 +180,7 @@
 * [x] Test: `SurveyHelperTest::testSurveyTopLevelFlagsAndOmitsInternalNameInQuestions`
 * [x] Test: `SurveyHelperTest::testSurveyTopLevelFlagsAndOmitsInternalNameInQuestions` — `internal_name`
 
-### Source Tracking 取り込み {#status-tracking}
+### Source Tracking 取り込み {#status-tracking} `{@status:s-source-tracking-status-tracking}`
 
 正本: [tracking_import_spec.md](./core/tracking_import_spec.md)
 
@@ -197,7 +197,7 @@
 * [x] Test: `TrackingImportTest::testMapInvalidTopShapeReturnsTrackingBodyInvalid`
 * [x] Test: `TrackingImportTest::testMapRejectsSourceNameWithNewline`
 
-### PHPUnit / PHPStan / PHPCS {#status-quality}
+### PHPUnit / PHPStan / PHPCS {#status-quality} `{@status:s-phpunit-phpstan-phpcs-status-quality}`
 
 正本: [testing.md](./testing.md) / [ci.md](./engineering/ci.md)
 
@@ -209,7 +209,7 @@
 * [x] CI: `php-quality` — PHPCS 警告0 (ローカル `composer phpcs`)
 * [x] CI (任意): `ContractSnapshotTest` + [tests/Fixtures/contracts/zoom_create_webinar_body.json](../tests/Fixtures/contracts/zoom_create_webinar_body.json)
 
-### Packagist 公開 {#status-Packagist}
+### Packagist 公開 {#status-Packagist} `{@status:s-packagist-status-packagist}`
 
 正本: [build_and_release.md](./engineering/build_and_release.md)
 
@@ -219,7 +219,7 @@
 * [x] `composer validate-composer` / `composer verify-dist` (.gitattributes)
 * [x] README — `composer require` / PHP v8.3+
 
-### プラグインからの require {#status-plugin}
+### プラグインからの require {#status-plugin} `{@status:s-require-status-plugin}`
 
 正本: [S2J Webinar `docs/status.md`](https://github.com/stein2nd/s2j-webinar/blob/main/docs/status.md) (本 repo 外)。プラグイン側の進捗はそちらが正本。
 
@@ -230,7 +230,7 @@
 
 **S2J Webinar 側 (2026-10-19):** [§品質・スモーク](https://github.com/stein2nd/s2j-webinar/blob/main/docs/status.md#status-quality) — 段階3a **22**、3b **22 + 14**、`lint:php`、smoke (tracking-sources 含む)。**運用素材 Local 完結:** **P1** CoverArt / フライヤー、**P2a** 定義 REST、**P2b** 取り込み REST いずれも `[x]` (P3配配メールは v0.0.2対象外)。**Local 可 (E*):** Source QR **E5** / **E7** Pass。**残 (要 HTTPS):** E1– E4実 Zoom。本 repo §プラグイン相互 `[x]` は上記 P2b 到達で満たし済み。
 
-## 補足
+## 補足 `{@status:s-h018}`
 
 * HTTP Adapter (プラグインの HTTP 実行) は、初版仕様の公開面に含めない。記述子上の Adapter 関数とは別物 ([data_dictionary.md](./contracts/data_dictionary.md))。
 * Meeting、録画取り込み、効果測定は、初版外。

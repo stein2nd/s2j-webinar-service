@@ -4,11 +4,11 @@
 
 本ファイルは **プロバイダ `zoom` 記述子** の Source Tracking **一覧 GET** マッピング正本です (v0.0.2)。**Webinar 同期パイプライン (`plan` / `build_webinar_request`) とは別系統** です。
 
-## 設計意図 (ゴール)
+## 設計意図 (ゴール) `{@tracking_import_spec:s-h001}`
 
 接続先 API が返すソース追跡リンク一覧を、プラグイン REST が Source QR に渡す **正規化 DTO** (`source_name` + `registration_url`) に写すこと。
 
-## 非責務
+## 非責務 `{@tracking_import_spec:s-h002}`
 
 * ソース追跡リンクの **作成・更新・削除** (v0.0.2 `zoom`: REST 作成不可。[Webinar 調査](https://github.com/stein2nd/s2j-webinar/blob/main/docs/operational_material_index.md))
 * QR 符号化、メディア、`_s2j_webinar_source_qr` 文書 ([Source QR docs](https://github.com/stein2nd/s2j-webinar-source-qr/tree/main/docs))
@@ -16,7 +16,7 @@
 * `registration_url` のクエリー改変 (付け足し、UTM 上書き禁止。[glossary](https://github.com/stein2nd/s2j-webinar/blob/main/docs/glossary_operational.md))
 * Webinar レコード `status` / `dirty` / `last_sent` の更新
 
-## 呼び出しフロー
+## 呼び出しフロー `{@tracking_import_spec:s-h003}`
 
 ```mermaid
 sequenceDiagram
@@ -40,7 +40,7 @@ sequenceDiagram
 
 Source QR は **Service を直接 require しなくてよい** (マッピング済み JSON だけ受け取る)。S2J Webinar は Composer で本ライブラリを require し、上記2関数を呼ぶ。
 
-## レジストリ拡張
+## レジストリ拡張 `{@tracking_import_spec:s-h004}`
 
 [survey_map_spec.md](./survey_map_spec.md) と同様、**独立 Adapter フィールドは置きません。** 記述子の関数を2本追加します (初版は `zoom` のみ実装)。
 
@@ -53,7 +53,7 @@ Source QR は **Service を直接 require しなくてよい** (マッピング�
 
 [provider_spec.md](./provider_spec.md) の Zoom 表から本マッピングにリンクします。
 
-## 公開 PHP API
+## 公開 PHP API `{@tracking_import_spec:s-php-api}`
 
 索引: [../interfaces/tracking_import_php_api.md](../interfaces/tracking_import_php_api.md)、[../interfaces/php_api_spec.md](../interfaces/php_api_spec.md)。
 
@@ -82,7 +82,7 @@ function build_tracking_sources_request(string $provider, string $webinar_id): a
 function map_tracking_sources_response(string $provider, int $status, string $body): array;
 ```
 
-### `build_tracking_sources_request` の戻り
+### `build_tracking_sources_request` の戻り `{@tracking_import_spec:s-buildtrackingsourcesrequest}`
 
 | ケース | 戻り |
 | --- | --- |
@@ -90,7 +90,7 @@ function map_tracking_sources_response(string $provider, int $status, string $bo
 | 未知 `provider` | `deficiencies: ['provider_unsupported']` |
 | `webinar_id` が trim 後空 | `deficiencies: ['tracking_webinar_id_empty']`。**例外にしない** |
 
-### `map_tracking_sources_response` の戻り
+### `map_tracking_sources_response` の戻り `{@tracking_import_spec:s-maptrackingsourcesresponse}`
 
 | ケース | 戻り |
 | --- | --- |
@@ -102,7 +102,7 @@ function map_tracking_sources_response(string $provider, int $status, string $bo
 
 **行の扱い:** 配列要素のうち `source_name` と `tracking_url` (下記) が両方有効な行だけ `items` に載せる。不正行は **黙って捨てる** (部分成功)。捨てた行の詳細はユーザー向けに出さない。
 
-## 正規化 DTO (`items[]`)
+## 正規化 DTO (`items[]`) `{@tracking_import_spec:s-dto-items}`
 
 [S2J Webinar handoff REST](https://github.com/stein2nd/s2j-webinar/blob/main/docs/source_qr_handoff_spec.md) と [Source QR persistence](https://github.com/stein2nd/s2j-webinar-source-qr/blob/main/docs/persistence_spec.md) と一致させます。
 
@@ -114,9 +114,9 @@ function map_tracking_sources_response(string $provider, int $status, string $bo
 
 `source_name` とイベントチャネル `id` の **マッチングは Source QR 側** (完全一致)。本ライブラリは **マッピングのみ**。
 
-## プロバイダ `zoom`
+## プロバイダ `zoom` `{@tracking_import_spec:s-zoom}`
 
-### GET リクエスト材料
+### GET リクエスト材料 `{@tracking_import_spec:s-get}`
 
 | 項目 | 値 |
 | --- | --- |
@@ -127,7 +127,7 @@ function map_tracking_sources_response(string $provider, int $status, string $bo
 
 API 参照: [getTrackingSources](https://marketplace.zoom.us/docs/api-reference/zoom-api/methods/#operation/getTrackingSources)。実装着手時に再確認。
 
-### OAuth スコープ
+### OAuth スコープ `{@tracking_import_spec:s-oauth}`
 
 Marketplace アプリに必要な OAuth スコープ名は、**実装着手時に Zoom ドキュメントで確定** します (本 spec では列挙しません)。
 
@@ -137,7 +137,7 @@ Zoom が **401や403** など、成功系 (2xx) 以外の HTTP ステータス�
 2. 本ライブラリは `items` を空にし、`deficiencies` に **`tracking_http_error`** を載せる (401と403を分ける専用コードは v0.0.2では置かない)。
 3. プラグインは i18n のメッセージだけを画面に出し、生の Zoom 応答や token は載せない。
 
-### 応答ボディマッピング
+### 応答ボディマッピング `{@tracking_import_spec:s-h012}`
 
 Zoom が返す配列 (または `tracking_sources` キー配下) の **実例差** があるため、初版マッピングは次の **両方** を許容します (実装時に PHPUnit で固定)。
 
@@ -154,11 +154,11 @@ Zoom が返す配列 (または `tracking_sources` キー配下) の **実例差
 
 `tracking_url` 以外の URL フィールド (`registration_url` 等) が単独で来た場合は **初版では無視** (マッピング正本は `tracking_url` のみ)。
 
-### 繰り返しウェビナー
+### 繰り返しウェビナー `{@tracking_import_spec:s-h013}`
 
 GatherPress **1イベント1Webinar** 想定のため v0.0.2では調査のみ ([Webinar README](https://github.com/stein2nd/s2j-webinar/blob/main/docs/operational_material_index.md))。Adapter に特別分岐は置かない。
 
-## 不足コード (tracking 専用)
+## 不足コード (tracking 専用) `{@tracking_import_spec:s-tracking}`
 
 [validation_spec.md](./validation_spec.md) の Webinar レコード不足とは **別リスト** です。公開関数の `deficiencies` にのみ使います。
 
@@ -172,7 +172,7 @@ GatherPress **1イベント1Webinar** 想定のため v0.0.2では調査のみ (
 
 プラグインは code を i18n メッセージに変換し、生 body を出さない。
 
-## テスト観点
+## テスト観点 `{@tracking_import_spec:s-h015}`
 
 * `zoom` + 有効 `webinar_id` → GET material のパスに ID が埋まる。
 * 配列 JSON → `items` 件数とマッピングフィールド。
@@ -182,7 +182,7 @@ GatherPress **1イベント1Webinar** 想定のため v0.0.2では調査のみ (
 * 404や401など → `tracking_http_error`、`items` 空。
 * 未知 provider → `provider_unsupported` (build / map 両方)。
 
-## 関連
+## 関連 `{@tracking_import_spec:s-h016}`
 
 * 契約 DTO: [../contracts/tracking_import_contract.md](../contracts/tracking_import_contract.md)
 * プロバイダ・レジストリ: [provider_spec.md](./provider_spec.md)
@@ -190,7 +190,7 @@ GatherPress **1イベント1Webinar** 想定のため v0.0.2では調査のみ (
 * Webinar handoff: [source_qr_handoff_spec.md](https://github.com/stein2nd/s2j-webinar/blob/main/docs/source_qr_handoff_spec.md)
 * PHP 公開面: [../interfaces/tracking_import_php_api.md](../interfaces/tracking_import_php_api.md)
 
-## 改訂履歴
+## 改訂履歴 `{@tracking_import_spec:s-h017}`
 
 | 日付 | 内容 |
 | --- | --- |

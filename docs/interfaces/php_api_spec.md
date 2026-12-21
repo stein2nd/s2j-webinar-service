@@ -4,7 +4,7 @@
 
 # S2J Webinar Service - PHP 公開面
 
-## パッケージ
+## パッケージ `{@php_api_spec:s-h001}`
 
 名前は実装時に PSR-4の配置に落とし込みます。意味は変えません。
 
@@ -14,7 +14,7 @@
 | 名前空間 | `S2J\WebinarService\` |
 | PHP | `>=8.3` |
 
-## 公開 API (初版)
+## 公開 API (初版) `{@php_api_spec:s-api}`
 
 うち **build / map / OAuth** は [../core/provider_spec.md](../core/provider_spec.md) のレジストリを引く **薄いファサード** です。プロバイダ固有のパス / body / 応答解釈 / OAuth 材料は、記述子の Adapter に閉じます。レジストリ・ファサードと共通 Core に Zoom 専用分岐を置きません。任意ヘルパは非 SoT ・ Zoom 専用として明示した場合のみ可です。`normalize` / `validate` / `plan` / `diff_panelists` は共通 Core であり、レジストリ非経由です。
 
@@ -26,7 +26,7 @@
 | 共通 Core | `normalize_webinar_record` / `validate_webinar_record` / `plan_webinar_operations` / `diff_panelists` | (なし) |
 | レジストリ・ファサード | `build_tracking_sources_request` / `map_tracking_sources_response` | `lookupProvider` → 記述子の tracking マッピング ([tracking_import_php_api.md](./tracking_import_php_api.md)) |
 
-### normalize_webinar_record / validate_webinar_record
+### normalize_webinar_record / validate_webinar_record `{@php_api_spec:s-normalizewebinarrecord-validatewebinarrecord}`
 
 * `validate` は、内部で正規化してから検証してよい。
 * 不足は `deficiencies`。規則は [../core/validation_spec.md](../core/validation_spec.md)。
@@ -45,7 +45,7 @@ function normalize_webinar_record(array $record): array;
 function validate_webinar_record(array $record): array;
 ```
 
-### plan_webinar_operations
+### plan_webinar_operations `{@php_api_spec:s-planwebinaroperations}`
 
 規則とコンテキストキー、`operations[]` の形は [../core/operation_spec.md](../core/operation_spec.md)。
 
@@ -62,7 +62,7 @@ Panelist 差分は本関数が `previous_panelists` から内部で計算しま�
 function plan_webinar_operations(array $record, array $context = []): array;
 ```
 
-### build_webinar_request
+### build_webinar_request `{@php_api_spec:s-buildwebinarrequest}`
 
 Survey 添付もこの入口です (`attach_survey`)。
 
@@ -91,7 +91,7 @@ Adapter の `build_request` は `RequestMaterial` を返します。公開面は
 function build_webinar_request(string $op, array $record, array $step = []): array;
 ```
 
-### diff_panelists
+### diff_panelists `{@php_api_spec:s-diffpanelists}`
 
 [panelist_spec.md](../core/panelist_spec.md) と同じ規則の **公開ヘルパー**です。`plan_webinar_operations` が内部で使う実装と共有します。プラグインが単体で差分だけ見たい場合に使います。
 
@@ -104,7 +104,7 @@ function build_webinar_request(string $op, array $record, array $step = []): arr
 function diff_panelists(array $previous, array $current): array;
 ```
 
-### map_webinar_response
+### map_webinar_response `{@php_api_spec:s-mapwebinarresponse}`
 
 `lookupProvider(record.provider)` → `map_result` に委譲します。`map_result` は `{ record, start_url? }` を返し、公開面はそれに `deficiencies` を足します。
 
@@ -131,11 +131,11 @@ function diff_panelists(array $previous, array $current): array;
 function map_webinar_response(string $op, int $http_status, ?array $body, array $record): array;
 ```
 
-### Source Tracking 取り込み (`build_tracking_sources_request` / `map_tracking_sources_response`)
+### Source Tracking 取り込み (`build_tracking_sources_request` / `map_tracking_sources_response`) `{@php_api_spec:s-source-tracking-buildtrackingsourcesrequest-}`
 
 Webinar 同期 (`plan` / `build_webinar_request`) とは **別系統** です。規則・シグネチャ・不足コードは [../core/tracking_import_spec.md](../core/tracking_import_spec.md) が正本です。呼び出し上の注意は [tracking_import_php_api.md](./tracking_import_php_api.md) です。
 
-### build_survey_update_request (任意ヘルパ・非 SoT ・ Zoom 専用)
+### build_survey_update_request (任意ヘルパ・非 SoT ・ Zoom 専用) `{@php_api_spec:s-buildsurveyupdaterequest-sot-zoom}`
 
 公開の **正本入口 (SoT)** は `build_webinar_request( 'attach_survey', … )` です。本関数はレジストリ汎用ではなく、規則の正本でもありません。利便のために置く場合は、初版 **Zoom 固定** (`lookupProvider( 'zoom' )` → `build_request( 'attach_survey', … )` 相当) で [../core/survey_map_spec.md](../core/survey_map_spec.md) に委譲するだけにし、規則を分岐させません。戻り形は `build_webinar_request` と同じ (`material` / `deficiencies`)。置かない選択も可です。
 
@@ -154,7 +154,7 @@ Webinar 同期 (`plan` / `build_webinar_request`) とは **別系統** です。
 function build_survey_update_request(array $survey_document, string $webinar_id, ?string $webinar_title = null): array;
 ```
 
-### OAuth 材料
+### OAuth 材料 `{@php_api_spec:s-oauth}`
 
 公開の `build_oauth_*` は記述子の `oauth_materials` へのファサードです。スコープ表と材料形の正本は [../core/oauth_spec.md](../core/oauth_spec.md) (Zoom 記述子)。規則を公開面に再掲・分岐しません。
 
@@ -168,13 +168,13 @@ function build_oauth_token_exchange_request(array $config, string $code): array;
 function build_oauth_refresh_request(array $config, string $refresh_token): array;
 ```
 
-## バージョニング
+## バージョニング `{@php_api_spec:s-h011}`
 
 * 不足コードの **削除・意味変更** は、major。
 * コードの **追加** は、minor。
 * レコード必須フィールドの **追加** は、major。任意追加は、minor。
 
-## 関連
+## 関連 `{@php_api_spec:s-h012}`
 
 * プロバイダ・レジストリ: [../core/provider_spec.md](../core/provider_spec.md)
 * 契約: [../contracts/data_contract_spec.md](../contracts/data_contract_spec.md)

@@ -4,18 +4,18 @@
 
 # S2J Webinar Service - コンセプト
 
-## 前提条件
+## 前提条件 `{@concept:s-h001}`
 
 * イベントの正は GatherPress のイベントである。
 * Zoom への HTTP とトークン保存は S2J Webinar プラグインが行う。
 * ホストは、OAuth で接続した Webinar 権限のある Zoom ユーザーである (WordPress 管理者とは別人でよい)。
 * 設問の良し悪しは Survey Service が判定する。本ライブラリはマッピングだけを持つ。
 
-## 解決する課題
+## 解決する課題 `{@concept:s-h002}`
 
 Zoom Webinar の作成を管理画面と手作業で繰り返している状態を、イベント編集から一方向に送れるようにします。判断 (検証・差分・リクエスト形) を WordPress の外に出し、PHPUnit だけで回帰できるようにします。
 
-## ユースケース
+## ユースケース `{@concept:s-h003}`
 
 | 場面 | 利用者 | 本ライブラリの役割 |
 | --- | --- | --- |
@@ -25,9 +25,9 @@ Zoom Webinar の作成を管理画面と手作業で繰り返している状態�
 | 「Zoom で開く」 | 同上 | `get` → `map_webinar_response` の揮発 `start_url` をその場で開く (保存しない) |
 | アンケートを付ける | 同上 | `ready` 文書があれば計画に `attach_survey` (create と同時でも、後からだけでも同じ入口) |
 
-## 処理フロー
+## 処理フロー `{@concept:s-h004}`
 
-### 新規登録 (単一計画の骨格)
+### 新規登録 (単一計画の骨格) `{@concept:s-h005}`
 
 作成応答の `id` がウェビナー ID です。発行の webhook は待ちません。追加が失敗しても Webinar は削除しません。`plan` は1回でよく、返す列を順に実行します。**ある op が失敗したら、残りの op は送らず終了**します。
 
@@ -43,7 +43,7 @@ flowchart TD
 
 実行順の例: `create` → `add_panelists` → `attach_survey` (計画に含まれるものだけ)。正本は [operation_spec.md](./core/operation_spec.md) と [usage_spec.md](./interfaces/usage_spec.md)。
 
-### 更新
+### 更新 `{@concept:s-h006}`
 
 ```mermaid
 flowchart TD
@@ -52,7 +52,7 @@ flowchart TD
   C --> D["成功なら次の op / 失敗または列終了で保存"]
 ```
 
-## 責務分離
+## 責務分離 `{@concept:s-h007}`
 
 | 層 | 役割 |
 | --- | --- |
@@ -61,7 +61,7 @@ flowchart TD
 | GatherPress | イベント UI ・日時・公開 URL |
 | Survey Service | 設問の検査・助言 |
 
-## 関連
+## 関連 `{@concept:s-h008}`
 
 * 概要: [overview.md](./overview.md)
 * 使用方法: [interfaces/usage_spec.md](./interfaces/usage_spec.md)

@@ -4,15 +4,15 @@
 
 # S2J Webinar Service - 設計原則
 
-## 原則
+## 原則 `{@principles:s-h001}`
 
-### 1. Source of Truth
+### 1. Source of Truth `{@principles:s1}`
 
 * 規則の正本は、`docs/core/` である。
 * 型とフィールドの正本は、`contracts/` である。
 * README は最短手順であり、契約と矛盾させない。
 
-### 2. 純関数
+### 2. 純関数 `{@principles:s2}`
 
 * Core は、グローバル状態、ネットワーク、ファイルシステムに依存しない。
 * 「今」が必要な場合は、呼び出し側が時刻を引数で渡す (初版の操作計画は主に渡された `status` とレコード内容で足りる)。
@@ -20,7 +20,7 @@
 * 応答マッピングは HTTP 成否に応じて `synced` / `error` / `not_created` 等を書いてよい (正本は [core/result_spec.md](./core/result_spec.md))。
 * 同じ入力には、同じ操作計画・同じリクエスト材料を返す。
 
-### 3. 依存方向
+### 3. 依存方向 `{@principles:s3}`
 
 * Core は、WordPress / HTTP 実行 / Zoom SDK / GatherPress を知らない。
 * OAuth のクライアント ID / シークレットは、ライブラリに埋め込まない。
@@ -32,7 +32,7 @@ flowchart TD
   A --> C
 ```
 
-### 4. 責務分離
+### 4. 責務分離 `{@principles:s4}`
 
 | 層 | 責務 |
 | --- | --- |
@@ -43,13 +43,13 @@ flowchart TD
 
 本ライブラリの仕様に WordPress / GatherPress のメタキー名を書かない。
 
-### 5. 一方向同期
+### 5. 一方向同期 `{@principles:s5}`
 
 * WordPress → Zoom が正である。
 * Zoom 側の手修正を検知して WordPress に戻さない (初版)。
 * 再取得 (`get`) は表示用であり、イベントのタイトルや日時を上書きせず、レコードの `status` も変えない。
 
-### 6. プロバイダ
+### 6. プロバイダ `{@principles:s6}`
 
 * プロバイダは **記述子 + Adapter 関数のレジストリ** で差し替える。共通はレコードと操作の骨格、差分は記述子のマッピングに閉じる。正本は [core/provider_spec.md](./core/provider_spec.md) (Slug Generater の翻訳プロバイダに倣う。OpenAPI codegen は持たない)。
 * うち **build / map / OAuth** はレジストリを引く薄いファサードである。normalize / validate / plan / diff は共通 Core である。
@@ -60,12 +60,12 @@ flowchart TD
 * 管理画面での選択は呼び出し側 (プラグイン) の責務である。実装済みプロバイダが増えた場合に出す。
 * 「HTTP Adapter」(プラグインの HTTP 実行) と、記述子上の Adapter 関数は別物である。
 
-### 7. 設問は外
+### 7. 設問は外 `{@principles:s7}`
 
 * 設問の検査・助言は、Survey Service である。
 * 本ライブラリは、Zoom アンケートへのマッピングだけを持つ。公開入口は `attach_survey` (survey 未完了を create の条件にしない)。
 
-## 借用する原則
+## 借用する原則 `{@principles:s-h009}`
 
 [kis-wordpress エコシステム仕様](https://github.com/stein2nd/kis-wordpress/blob/main/docs_mod/specs.md) と同様です。
 

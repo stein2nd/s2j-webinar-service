@@ -4,7 +4,7 @@
 
 記録日は2026-10-03、分割起草は2026-10-09です。
 
-## 概要
+## 概要 `{@service_spec:s-h001}`
 
 本ライブラリは、GatherPress のイベントから Zoom Webinar を作成・更新・削除・再取得するためのリクエスト材料を組み立てます。**WordPress 非依存** です。HTTP の実行、OAuth トークン保存、画面は [S2J Webinar](https://github.com/stein2nd/s2j-webinar) です。設問の検査は [S2J Webinar Survey Service](https://github.com/stein2nd/s2j-webinar-survey-service) です。本ライブラリは `ready` 文書の Zoom アンケートマッピングだけを持ちます。
 
@@ -19,7 +19,7 @@
 
 `kis-event-manager` の置き換え先は、この組み合わせです。Meeting は作りません。
 
-## 目的 (初版)
+## 目的 (初版) `{@service_spec:s-h002}`
 
 * 接続済み Zoom ユーザーの Webinar 作成・更新・削除・再取得のリクエスト材料
 * 複数 Panelist の追加・削除材料。質問メール送信先は1人目の氏名と社内メール
@@ -27,7 +27,7 @@
 * 結果として Webinar ID、UUID、`join_url`、`status` を返す
 * `ready` 設問文書の survey PATCH マッピング
 
-## 非目標 (初版)
+## 非目標 (初版) `{@service_spec:s-h003}`
 
 * 出席・録画ファイル・効果測定の取り込み、registrant 自動登録
 * Zoom 手修正の検知取り込み、Meeting
@@ -35,7 +35,7 @@
 * CoverArt / QR / フライヤー (プラグイン後続)、GatherPress フォーク改変、WordPress.org 掲載
 * 設問の検査・助言 (Survey Service)
 
-## 本ライブラリの責務 (要約)
+## 本ライブラリの責務 (要約) `{@service_spec:s-h004}`
 
 正本は分割仕様です。
 
@@ -53,7 +53,7 @@
 
 入力は Webinar レコード (と操作コンテキスト) です。出力は不足コード、操作列、リクエスト材料、更新後レコードです。`Authorization` は材料に含めません。
 
-## Zoom API (初版)
+## Zoom API (初版) `{@service_spec:s-zoom-api}`
 
 新規登録は、二段階です: 作成応答の `id` がウェビナー ID → 続けて Panelist (と必要なら survey)。発行 webhook は待ちません。追加失敗でも Webinar は削除しません。
 
@@ -69,7 +69,7 @@
 | Panelist 削除 | `DELETE /webinars/{webinarId}/panelists/{panelistId}` (メール。全員削除は使わない) |
 | アンケート | `PATCH /webinars/{webinarId}/survey` |
 
-## 作成で送る項目 (要約)
+## 作成で送る項目 (要約) `{@service_spec:s-h006}`
 
 正本は [request_spec.md](./core/request_spec.md) です。下記は要点のみです。
 
@@ -79,7 +79,7 @@
 * `contact_*` は1人目、`approval_type` は省略しない (デフォルト `0`)
 * パスコード・チャットデフォルト対象・継承7項目の WordPress 保持はしない
 
-## プラグイン境界 (要約)
+## プラグイン境界 (要約) `{@service_spec:s-h007}`
 
 詳細はプラグイン仕様を参照してください。ここは境界だけです。
 
@@ -90,11 +90,11 @@
 * CoverArt / QR / フライヤーは後続
 * `plan` をいつ呼ぶか (例: ユーザーの同期操作時) はプラグインが決める
 
-## 設計方針
+## 設計方針 `{@service_spec:s-h008}`
 
 FOP + Clean Coding です。パッケージ名 `s2j/webinar-service`、名前空間 `S2J\WebinarService\`、GPL-3.0-or-later です。プロバイダは記述子 + Adapter 関数のレジストリで差し替えます ([provider_spec.md](./core/provider_spec.md))。初版の実装は `zoom` だけです。空実装は置きません。管理画面での選択はプラグイン側です。
 
-## 採用した方針 (要約)
+## 採用した方針 (要約) `{@service_spec:s-h009}`
 
 * GatherPress イベントから Zoom Webinar に一方向。計算は本ライブラリ、I/O はプラグイン、画面は GatherPress。
 * ホストは OAuth 接続ユーザー。質問メールは登壇者1人目。録画デフォルト cloud。参加登録デフォルト `0`。
@@ -102,14 +102,14 @@ FOP + Clean Coding です。パッケージ名 `s2j/webinar-service`、名前空
 * `dirty` の場合だけ update。再取得は表示用でイベント項目を上書きせず、`status` も変えない。dirty/synced の判定は呼び出し側。
 * アンケートマッピングは本ライブラリ。検査は Survey Service ([docs/specs.md](https://github.com/stein2nd/s2j-webinar-survey-service/blob/main/docs/specs.md))。添付入口は `attach_survey` (survey 未完了を create の条件にしない。後から同じ op で付ける)。
 
-## 実装順
+## 実装順 `{@service_spec:s-h010}`
 
 1. スケルトンと純関数の初版 (PHPUnit、WP なし、HTTP なし)。
 2. プラグインが Composer require し、OAuth と作成・保存をつなぐ。
 3. 更新・削除・再取得、および Panelist、survey マッピングを足す。
 4. CoverArt / QR 等はプラグイン後続。
 
-## 改訂履歴
+## 改訂履歴 `{@service_spec:s-h011}`
 
 | 日付 | 内容 |
 | --- | --- |

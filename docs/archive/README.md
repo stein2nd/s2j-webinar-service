@@ -4,7 +4,7 @@
 
 規則の正本は [../governance/documentation_governance.md](../governance/documentation_governance.md) です。進行中の三点は [`../../docs_mod/`](../../docs_mod/) で起草します。
 
-## 命名
+## 命名 `{@readme:s-h001}`
 
 | 種類 | フォルダー |
 | --- | --- |
@@ -12,7 +12,7 @@
 | 改修 | `mod-<slug>/` |
 | 仕様リライト | `spec-<slug>/` |
 
-## 索引
+## 索引 `{@readme:s-h002}`
 
 | 日付 | フォルダー | 種別 | 一言 |
 | --- | --- | --- | --- |
